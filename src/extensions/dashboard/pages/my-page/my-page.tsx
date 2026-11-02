@@ -57,7 +57,15 @@ const DashboardPage: FC = () => {
                   </Text>
 
                   <Text size="small" secondary>
-                    ☐ Create a public /members page with a repeater connected to the collection
+                    ☐ Create a public /members page with the Members Directory widget
+                  </Text>
+
+                  <Text size="small" secondary>
+                    ☐ Set the provider dynamic page URL to /provider/{'{profileSlug}'}
+                  </Text>
+
+                  <Text size="small" secondary>
+                    ☐ Add the profile form link to the order confirmation page and email
                   </Text>
                 </Box>
               </Box>

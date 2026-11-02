@@ -11,6 +11,7 @@ export default {
   fields: [
     { key: 'memberId', displayName: 'Member ID', type: 'TEXT' },
     { key: 'planType', displayName: 'Plan Type', type: 'TEXT' },
+    { key: 'profileSlug', displayName: 'Profile URL', type: 'TEXT' },
     { key: 'organizationName', displayName: 'Organization Name', type: 'TEXT' },
     { key: 'name', displayName: 'Contact First Name', type: 'TEXT' },
     { key: 'lastName', displayName: 'Contact Last Name', type: 'TEXT' },
@@ -38,6 +39,7 @@ export default {
   indexes: [
     { fields: [{ path: 'email' }], unique: true },
     { fields: [{ path: 'memberId' }], unique: true },
+    { fields: [{ path: 'profileSlug' }] },
   ],
   initialData: [],
 } satisfies DataCollection;

@@ -2,6 +2,7 @@ import { DIRECTORY_COLLECTION_ID as COLLECTION_ID } from '../../../shared/consta
 
 interface DataStore {
   queryByMemberId(memberId: string): Promise<{ items: any[] }>
+  queryBySlug(slug: string, excludeId?: string): Promise<{ items: any[] }>
   insert(data: Record<string, any>): Promise<any>
   update(id: string, data: Record<string, any>): Promise<any>
 }
@@ -10,6 +11,15 @@ function makeWixStore(): DataStore {
   async function queryByMemberId(memberId: string) {
     const { items } = await import('@wix/data');
     return items.query(COLLECTION_ID).eq('memberId', memberId).limit(1).find();
+  }
+
+  async function queryBySlug(slug: string, excludeId?: string) {
+    const { items } = await import('@wix/data');
+    let query = items.query(COLLECTION_ID).eq('profileSlug', slug);
+    if (excludeId) {
+      query = query.ne('_id', excludeId);
+    }
+    return query.limit(1).find();
   }
 
   async function insert(data: Record<string, any>) {
@@ -22,7 +32,7 @@ function makeWixStore(): DataStore {
     return items.update(COLLECTION_ID, { _id: id, ...data });
   }
 
-  return { queryByMemberId, insert, update };
+  return { queryByMemberId, queryBySlug, insert, update };
 }
 
 function makeLocalStore(): DataStore {
@@ -60,6 +70,12 @@ function makeLocalStore(): DataStore {
     return { items };
   }
 
+  async function queryBySlug(slug: string, excludeId?: string) {
+    const profiles = readAll();
+    const items = profiles.filter(p => p.profileSlug === slug && p._id !== excludeId);
+    return { items };
+  }
+
   async function insert(data: Record<string, any>) {
     const profiles = readAll();
     const item = { _id: generateId(), ...data, _createdDate: new Date().toISOString() };
@@ -77,7 +93,7 @@ function makeLocalStore(): DataStore {
     return profiles[idx];
   }
 
-  return { queryByMemberId, insert, update };
+  return { queryByMemberId, queryBySlug, insert, update };
 }
 
 export function createDataStore(isEditor: boolean): DataStore {

@@ -4,10 +4,12 @@ import styles from './members-directory.module.css';
 
 import { DIRECTORY_COLLECTION_ID as DEFAULT_COLLECTION } from '../../../shared/constants';
 import { resolveMediaUrl, type PhotoValue } from '../../../shared/media';
+import { providerUrl } from '../../../shared/slug';
 
 interface Member {
   _id: string
   planType?: string
+  profileSlug?: string
   organizationName?: string
   name?: string
   lastName?: string
@@ -64,7 +66,7 @@ class MembersDirectory extends HTMLElement {
 
   render() {
     this.innerHTML = `
-      <div class="${styles.root}">
+      <div id="directory" class="${styles.root}">
         <h2 class="${styles.heading}">NMDN Directory</h2>
         <p class="${styles.subtitle}">Connecting you with end-of-life care providers in New Mexico</p>
         <div class="${styles.searchArea}">
@@ -208,6 +210,9 @@ class MembersDirectory extends HTMLElement {
           ${member.instagram ? `<a href="${this.esc(member.instagram)}" target="_blank" rel="noopener" class="${styles.socialLink}">Instagram</a>` : ''}
           ${member.linkedin ? `<a href="${this.esc(member.linkedin)}" target="_blank" rel="noopener" class="${styles.socialLink}">LinkedIn</a>` : ''}
         </div>
+        ${member.profileSlug ? `
+          <a href="${this.esc(providerUrl(member.profileSlug))}" class="${styles.profileLink}">View full profile →</a>
+        ` : ''}
       </div>
     `;
   }
