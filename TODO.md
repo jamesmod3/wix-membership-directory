@@ -1,3 +1,12 @@
+FORM / DIRECTORY POLISH (2026-12-14)
+1. [x] Membership form grouping: consistent spacing between fields; hint text and bio preview
+       now sit tight with their field; fieldsets use a uniform vertical rhythm.
+2. [x] Membership directory responsive layout: no horizontal overflow on mobile
+       (stacked search controls, single-column grid, wrapping long text) and the grid
+       fills the available desktop width (no 1200px cap).
+3. [x] Image upload help text: square (1:1), at least 400 × 400 px, centered,
+       accepted formats and 5 MB limit.
+
 DESIGN FOR THE DYNAMIC PAGES
 1. [x] social links align with links above.
 2. [x] links open in new tab. (looks to be working)

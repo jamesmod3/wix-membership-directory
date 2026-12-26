@@ -179,11 +179,13 @@ class MemberProfileForm extends HTMLElement {
           <fieldset class="${styles.fieldset}">
             <legend class="${styles.legend}">Listing Details</legend>
 
-            <label class="${styles.label}">
-              Categories (up to 4)
-            </label>
-            <div class="${styles.checkboxGroup}">
-              ${categoriesHtml}
+            <div class="${styles.fieldGroup}">
+              <label class="${styles.label}">
+                Categories (up to 4)
+              </label>
+              <div class="${styles.checkboxGroup}">
+                ${categoriesHtml}
+              </div>
             </div>
 
             <label class="${styles.label}">
@@ -200,17 +202,19 @@ class MemberProfileForm extends HTMLElement {
               <span class="${styles.hint}">This is the address of your public profile page. Use lowercase letters, numbers, and hyphens.</span>
             </label>
 
-            <label class="${styles.label}">
-              ${this.esc(p.descriptionLabel)} (max ${p.wordLimit} words)
-              <textarea name="bio" rows="4" class="${styles.textarea}">${this.esc(data?.bio || '')}</textarea>
-              <span id="bio-word-count" class="${styles.wordCount}">0 / ${p.wordLimit} words</span>
-            </label>
-            <div class="${styles.bioHint}">
-              This text appears on your public profile exactly as written here, line breaks included.
-            </div>
-            <div class="${styles.bioPreview}">
-              <span class="${styles.bioPreviewLabel}">Preview</span>
-              <p id="bio-preview" class="${styles.bioPreviewText}"></p>
+            <div class="${styles.fieldGroup}">
+              <label class="${styles.label}">
+                ${this.esc(p.descriptionLabel)} (max ${p.wordLimit} words)
+                <textarea name="bio" rows="4" class="${styles.textarea}">${this.esc(data?.bio || '')}</textarea>
+                <span id="bio-word-count" class="${styles.wordCount}">0 / ${p.wordLimit} words</span>
+              </label>
+              <div class="${styles.bioHint}">
+                This text appears on your public profile exactly as written here, line breaks included.
+              </div>
+              <div class="${styles.bioPreview}">
+                <span class="${styles.bioPreviewLabel}">Preview</span>
+                <p id="bio-preview" class="${styles.bioPreviewText}"></p>
+              </div>
             </div>
 
             <label class="${styles.label}">
@@ -233,15 +237,19 @@ class MemberProfileForm extends HTMLElement {
               <input type="url" name="linkedin" value="${this.esc(data?.linkedin || '')}" class="${styles.input}" placeholder="https://linkedin.com/in/your-profile" />
             </label>
 
-            <label class="${styles.label}">
-              ${this.esc(p.imageLabel)}
-              <input type="file" name="photoFile" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" class="${styles.fileInput}" />
-              <span class="${styles.hint}">Upload a JPG, PNG, WebP, GIF or AVIF image up to 5 MB.</span>
-              <input type="hidden" name="photo" value="${this.esc(photoValue)}" />
-            </label>
-            <div class="${styles.photoPreview}">
-              <img id="photo-preview" class="${styles.photoPreviewImg}" src="${photoUrl ? this.esc(photoUrl) : ''}" alt="Photo preview" ${photoUrl ? '' : 'hidden'} />
-              <div id="photo-placeholder" class="${styles.photoPreviewPlaceholder}" ${photoUrl ? 'hidden' : ''}>No photo uploaded yet</div>
+            <div class="${styles.fieldGroup}">
+              <label class="${styles.label}">
+                ${this.esc(p.imageLabel)}
+                <input type="file" name="photoFile" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" class="${styles.fileInput}" />
+                <span class="${styles.hint}">
+                  For best results, use a square image (1:1 aspect ratio), at least 400 × 400 px, with your ${this.esc(p.imageLabel.toLowerCase())} centered. JPG, PNG, WebP, GIF or AVIF, up to 5 MB.
+                </span>
+                <input type="hidden" name="photo" value="${this.esc(photoValue)}" />
+              </label>
+              <div class="${styles.photoPreview}">
+                <img id="photo-preview" class="${styles.photoPreviewImg}" src="${photoUrl ? this.esc(photoUrl) : ''}" alt="Photo preview" ${photoUrl ? '' : 'hidden'} />
+                <div id="photo-placeholder" class="${styles.photoPreviewPlaceholder}" ${photoUrl ? 'hidden' : ''}>No photo uploaded yet</div>
+              </div>
             </div>
           </fieldset>
 

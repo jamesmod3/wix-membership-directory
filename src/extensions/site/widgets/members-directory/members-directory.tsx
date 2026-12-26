@@ -40,6 +40,10 @@ class MembersDirectory extends HTMLElement {
   }
 
   async connectedCallback() {
+    // Ensure the custom element itself stretches to fill its container.
+    this.style.display = 'block';
+    this.style.width = '100%';
+
     const viewMode = await wixWindow.viewMode();
     console.log('[Members Directory] viewMode:', viewMode);
 
